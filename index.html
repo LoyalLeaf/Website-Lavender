@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <title>Lavender Isles</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%238f63c7'/%3E%3Cpath d='M32 14l5.4 12.2L50 27.6l-9.6 8.8 2.6 13L32 42.6 21 49.4l2.6-13L14 27.6l12.6-1.4z' fill='%23f5c451'/%3E%3C/svg%3E" />
 <style>
   :root {
     --glass: rgba(255, 250, 245, 0.72);
@@ -389,56 +390,56 @@
   // ==================== SKY THEMES ====================
   const SKIES = {
     dawn: {
-      bg: 'linear-gradient(180deg, #dce0f7 0%, #f1dce8 52%, #fce8d8 100%)',
-      fog: 0xf6e2e4,
-      hemiSky: 0xfff5fb,
-      hemiGround: 0xd9c2d6,
-      sun: 0xffe6cc,
-      sunInt: 0.95,
-      cloud: 0xfff8fa,
-      topColor: 0xbdd8bc,
-      sideColor: 0xf0e4da,
-      underColor: 0xd7c7c4,
-      petal: 0xf6b9cf
+      bg: 'linear-gradient(180deg, #7f7cb8 0%, #c89cb8 50%, #f2b898 100%)',
+      fog: 0xd8a8b4,
+      hemiSky: 0xffeef6,
+      hemiGround: 0x6b4e6e,
+      sun: 0xffd7b0,
+      sunInt: 1.25,
+      cloud: 0xf7e4e8,
+      topColor: 0x6fa878,
+      sideColor: 0xc99c85,
+      underColor: 0x735666,
+      petal: 0xf08eb2
     },
     morning: {
-      bg: 'linear-gradient(180deg, #cbe6f7 0%, #e4f3ee 55%, #fdf0df 100%)',
-      fog: 0xe6f2ee,
-      hemiSky: 0xf5fcff,
-      hemiGround: 0xcde0cf,
-      sun: 0xfff2d6,
-      sunInt: 1.0,
-      cloud: 0xffffff,
-      topColor: 0xaed4b0,
-      sideColor: 0xefe6db,
-      underColor: 0xd1c7be,
-      petal: 0xfff0c2
+      bg: 'linear-gradient(180deg, #6baed6 0%, #a9d5cf 54%, #f2d3ad 100%)',
+      fog: 0xb5d6d0,
+      hemiSky: 0xeef9ff,
+      hemiGround: 0x5c7568,
+      sun: 0xffe8bd,
+      sunInt: 1.28,
+      cloud: 0xf5f9fa,
+      topColor: 0x5fa675,
+      sideColor: 0xc7ad96,
+      underColor: 0x626b7a,
+      petal: 0xffe08a
     },
     golden: {
-      bg: 'linear-gradient(180deg, #c6c4e8 0%, #f2cfd0 50%, #fde1b8 100%)',
-      fog: 0xf5d6cc,
-      hemiSky: 0xfff0e4,
-      hemiGround: 0xcfaab8,
-      sun: 0xffd2a0,
-      sunInt: 1.05,
-      cloud: 0xfff0e6,
-      topColor: 0xc4cfa3,
-      sideColor: 0xede0d3,
-      underColor: 0xc8b3b0,
-      petal: 0xffd1ba
+      bg: 'linear-gradient(180deg, #6d69a8 0%, #c9888c 50%, #f2b97e 100%)',
+      fog: 0xd49a8d,
+      hemiSky: 0xffe2cc,
+      hemiGround: 0x634559,
+      sun: 0xffbe7d,
+      sunInt: 1.32,
+      cloud: 0xf7dfd4,
+      topColor: 0x829c5a,
+      sideColor: 0xc28e72,
+      underColor: 0x694954,
+      petal: 0xffae85
     },
     twilight: {
-      bg: 'linear-gradient(180deg, #8e87c4 0%, #cfa8d6 52%, #f4c6bc 100%)',
-      fog: 0xd5b2cf,
-      hemiSky: 0xf3e4ff,
-      hemiGround: 0x8f79a8,
-      sun: 0xffd9c2,
-      sunInt: 0.92,
-      cloud: 0xfce9f2,
-      topColor: 0x9fc4b6,
-      sideColor: 0xe6dae2,
-      underColor: 0xa799b5,
-      petal: 0xe8b9ff
+      bg: 'linear-gradient(180deg, #4b4782 0%, #8f6ba0 52%, #d99591 100%)',
+      fog: 0x9b7499,
+      hemiSky: 0xe8d4ff,
+      hemiGround: 0x45355c,
+      sun: 0xffc6a3,
+      sunInt: 1.22,
+      cloud: 0xe8cbe0,
+      topColor: 0x538c84,
+      sideColor: 0x9680a3,
+      underColor: 0x4c3d63,
+      petal: 0xd994ff
     }
   };
 
@@ -687,7 +688,9 @@
   // ==================== THREE.JS SETUP ====================
   const wrap = document.getElementById('canvas-wrap');
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0xf6e2e4, 18, 46);
+  // Enable proper sRGB->linear color management in Three.js r147 to prevent washed-out double-gamma colors
+  if (THREE.ColorManagement) { THREE.ColorManagement.legacyMode = false; }
+  scene.fog = new THREE.Fog(0xd8a8b4, 28, 66);
 
   const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 100);
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -697,14 +700,14 @@
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.04;
+  renderer.toneMappingExposure = 0.94;
   wrap.appendChild(renderer.domElement);
 
-  const hemiLight = new THREE.HemisphereLight(0xfff5fb, 0xd9c2d6, 0.85);
+  const hemiLight = new THREE.HemisphereLight(0xffeef6, 0x6b4e6e, 0.62);
   scene.add(hemiLight);
 
-  const sunLight = new THREE.DirectionalLight(0xffe6cc, 0.95);
-  sunLight.position.set(10, 16, 11);
+  const sunLight = new THREE.DirectionalLight(0xffd7b0, 1.35);
+  sunLight.position.set(11, 15, 9);
   sunLight.castShadow = true;
   sunLight.shadow.mapSize.set(1024, 1024);
   sunLight.shadow.camera.near = 2;
@@ -717,7 +720,7 @@
   sunLight.shadow.bias = -0.0007;
   scene.add(sunLight);
 
-  const rimLight = new THREE.DirectionalLight(0xdfd0ff, 0.35);
+  const rimLight = new THREE.DirectionalLight(0xc2a8f0, 0.28);
   rimLight.position.set(-10, 7, -10);
   scene.add(rimLight);
 
@@ -748,8 +751,8 @@
   }
 
   const sharedGeos = {
-    tileBody: makeRoundedBox(TILE_SIZE - 0.04, TILE_H, TILE_SIZE - 0.04, 0.11, 2),
-    tileCap: makeRoundedBox(TILE_SIZE - 0.02, 0.18, TILE_SIZE - 0.02, 0.08, 2),
+    tileBody: makeRoundedBox(TILE_SIZE - 0.06, TILE_H, TILE_SIZE - 0.06, 0.11, 2),
+    tileCap: makeRoundedBox(TILE_SIZE - 0.04, 0.18, TILE_SIZE - 0.04, 0.08, 2),
     bridge: makeRoundedBox(TILE_SIZE - 0.08, 0.26, TILE_SIZE - 0.08, 0.08, 2),
     dialArm: makeRoundedBox(TILE_SIZE - 0.1, 0.28, TILE_SIZE - 0.1, 0.08, 2),
     lift: makeRoundedBox(TILE_SIZE - 0.06, 0.3, TILE_SIZE - 0.06, 0.08, 2),
@@ -832,13 +835,13 @@
     const rig = new THREE.Group();
     root.add(rig);
 
-    const bodyMat = clayMat(0xc59be8, 0.72, 0.02);
-    const bellyMat = clayMat(0xdcbef5, 0.76, 0.0);
-    const maneMat = clayMat(0x764db0, 0.82, 0.02);
-    const hoofMat = clayMat(0xf7ecd8, 0.78, 0.0);
-    const earInMat = clayMat(0xf4b6cf, 0.75, 0.0);
-    const cheekMat = clayMat(0xf69fc2, 0.7, 0.0);
-    const eyeMat = new THREE.MeshStandardMaterial({ color: 0x2c1e38, roughness: 0.18, metalness: 0.1 });
+    const bodyMat = clayMat(0x9b6ed1, 0.68, 0.02);
+    const bellyMat = clayMat(0xd5bcf0, 0.72, 0.0);
+    const maneMat = clayMat(0x512d7d, 0.78, 0.02);
+    const hoofMat = clayMat(0xebd4b8, 0.74, 0.0);
+    const earInMat = clayMat(0xe88cb2, 0.72, 0.0);
+    const cheekMat = clayMat(0xe879a4, 0.68, 0.0);
+    const eyeMat = new THREE.MeshStandardMaterial({ color: 0x22152e, roughness: 0.16, metalness: 0.1 });
     const glintMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
 
     // Body (facing +Z locally)
@@ -1090,34 +1093,34 @@
   function makeDecorMesh(d) {
     const g = new THREE.Group();
     if (d.type === 'tree') {
-      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 0.42, 8), clayMat(0xb69581, 0.9));
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 0.42, 8), clayMat(0x7c5844, 0.9));
       trunk.position.y = 0.21; trunk.castShadow = true; g.add(trunk);
-      const puffColors = [0xd4b6e8, 0xb8d9b8, 0xf2c2d4];
+      const puffColors = [0x9c6ec4, 0x5c9966, 0xd47aa0];
       const col = puffColors[(d.pos[0] + d.pos[2] + 6) % puffColors.length];
       const crown = new THREE.Mesh(new THREE.SphereGeometry(0.29, 12, 10), clayMat(col, 0.85));
       crown.position.y = 0.56; crown.scale.set(1.0, 0.92, 1.0); crown.castShadow = true; g.add(crown);
       const c2 = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 8), clayMat(col, 0.85));
       c2.position.set(0.14, 0.46, 0.1); c2.castShadow = true; g.add(c2);
     } else if (d.type === 'pillar') {
-      const base = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.14, 0.28), clayMat(0xebe0d6, 0.9));
+      const base = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.14, 0.28), clayMat(0xcfb7a1, 0.88));
       base.position.y = 0.07; base.castShadow = true; g.add(base);
-      const col = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.105, 0.62, 10), clayMat(0xf2e9df, 0.9));
+      const col = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.105, 0.62, 10), clayMat(0xe0ccb8, 0.86));
       col.position.y = 0.42; col.castShadow = true; g.add(col);
-      const cap = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.1, 0.26), clayMat(0xebe0d6, 0.9));
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.1, 0.26), clayMat(0xcfb7a1, 0.88));
       cap.position.y = 0.74; cap.castShadow = true; g.add(cap);
     } else if (d.type === 'lantern') {
-      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.055, 0.34, 8), clayMat(0xd9cfc7, 0.85));
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.055, 0.34, 8), clayMat(0xa38e82, 0.85));
       post.position.y = 0.17; post.castShadow = true; g.add(post);
-      const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.18, 0.16), clayMat(0xfff0b5, 0.4, 0.0, { emissive: 0xffd175, emissiveIntensity: 0.75 }));
+      const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.18, 0.16), clayMat(0xffd26e, 0.4, 0.0, { emissive: 0xffa836, emissiveIntensity: 0.7 }));
       lamp.position.y = 0.40; g.add(lamp);
-      const roof = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.12, 4), clayMat(0xb6a4c2, 0.85));
+      const roof = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.12, 4), clayMat(0x6e5a80, 0.85));
       roof.position.y = 0.55; roof.rotation.y = Math.PI / 4; g.add(roof);
     } else if (d.type === 'flower') {
-      const petCol = [0xfff6f9, 0xf7b9d2, 0xffe49e];
+      const petCol = [0xfcf0f5, 0xeb84b0, 0xf5c049];
       for (let i = 0; i < 4; i++) {
         const fx = (Math.sin(i * 2.1) * 0.14);
         const fz = (Math.cos(i * 2.1) * 0.14);
-        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.09, 6), clayMat(0x88b88a, 0.9));
+        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.09, 6), clayMat(0x4b8052, 0.9));
         stem.position.set(fx, 0.045, fz); g.add(stem);
         const fl = new THREE.Mesh(new THREE.SphereGeometry(0.042, 8, 8), clayMat(petCol[i % 3], 0.7));
         fl.scale.set(1.2, 0.6, 1.2); fl.position.set(fx, 0.09, fz); g.add(fl);
@@ -1370,7 +1373,7 @@
     const gp = gridToWorld(currentLevel.goal[0], currentLevel.goal[1], currentLevel.goal[2], levelCenter);
     const shrine = new THREE.Group();
     shrine.position.set(gp.x, gp.y + 0.05, gp.z);
-    const archMat = clayMat(0xfff6ec, 0.85, 0.02);
+    const archMat = clayMat(0xe8d5be, 0.82, 0.02);
     [-0.38, 0.38].forEach(px => {
       const col = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 1.05, 12), archMat);
       col.position.set(px, 0.52, -0.22); col.castShadow = true; shrine.add(col);
@@ -1378,14 +1381,14 @@
     const lintel = new THREE.Mesh(makeRoundedBox(1.06, 0.2, 0.34, 0.06, 2), archMat);
     lintel.position.set(0, 1.08, -0.22); lintel.castShadow = true; shrine.add(lintel);
     goalHalo = new THREE.Mesh(
-      new THREE.TorusGeometry(0.26, 0.04, 12, 28),
-      clayMat(0xffdf80, 0.3, 0.5, { emissive: 0xffc857, emissiveIntensity: 0.72 })
+      new THREE.TorusGeometry(0.26, 0.042, 12, 28),
+      clayMat(0xf5b327, 0.28, 0.52, { emissive: 0xe8941c, emissiveIntensity: 0.55 })
     );
     goalHalo.position.set(0, 0.58, -0.18);
     shrine.add(goalHalo);
     const padGoal = new THREE.Mesh(
       new THREE.CircleGeometry(0.42, 24),
-      new THREE.MeshBasicMaterial({ color: 0xffea9f, transparent: true, opacity: 0.55 })
+      new THREE.MeshBasicMaterial({ color: 0xf7c548, transparent: true, opacity: 0.65 })
     );
     padGoal.rotation.x = -Math.PI / 2; padGoal.position.y = 0.015;
     shrine.add(padGoal);
@@ -1397,15 +1400,15 @@
       const rg = new THREE.Group();
       rg.position.set(rp.x, rp.y + 0.56, rp.z);
       const crystal = new THREE.Mesh(
-        new THREE.OctahedronGeometry(0.22, 0),
-        clayMat(0xffd166, 0.22, 0.35, { emissive: 0xffaa44, emissiveIntensity: 0.55 })
+        new THREE.OctahedronGeometry(0.23, 0),
+        clayMat(0xf5a623, 0.22, 0.35, { emissive: 0xd97d14, emissiveIntensity: 0.45 })
       );
       crystal.scale.set(0.85, 1.25, 0.85);
       crystal.castShadow = true;
       rg.add(crystal);
       const ring = new THREE.Mesh(
-        new THREE.TorusGeometry(0.30, 0.022, 8, 24),
-        new THREE.MeshBasicMaterial({ color: 0xffe9a6, transparent: true, opacity: 0.7 })
+        new THREE.TorusGeometry(0.30, 0.025, 8, 24),
+        new THREE.MeshBasicMaterial({ color: 0xf7c854, transparent: true, opacity: 0.82 })
       );
       ring.rotation.x = Math.PI / 2;
       rg.add(ring);
